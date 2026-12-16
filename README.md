@@ -6,6 +6,10 @@ Un jeu de nettoyage à la première personne, en 3D dans le navigateur. Vise les
 
 Après le déploiement GitHub Pages, le jeu sera disponible à l’adresse **https://dave11100.github.io/testjeu/**. Dans **Settings → Pages**, choisis **GitHub Actions** comme source de build et déploiement. Chaque push sur `main` déclenchera ensuite le déploiement.
 
+## Télécharger et jouer
+
+Télécharge [KarcherQuest.html](KarcherQuest.html), puis ouvre le fichier avec un navigateur récent (Chrome, Edge ou Firefox). Le jeu tient dans ce seul fichier : aucune installation ni connexion Internet n’est nécessaire.
+
 ## Installation et lancement
 
 Prérequis : Node.js 20.19+ (ou 22+) et npm.
