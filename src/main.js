@@ -124,9 +124,10 @@ function makeDirtTexture(seed) {
 }
 
 function cleanMaterial(baseColor, dirtTexture, roughness = 0.7, metalness = 0) {
-  const mat = new THREE.MeshStandardMaterial({ color: baseColor, roughness, metalness, map: new THREE.Texture() });
-  mat.map.image = { data: new Uint8Array([255, 255, 255, 255]), width: 1, height: 1 };
-  mat.map.needsUpdate = true;
+  const whitePixel = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, THREE.RGBAFormat);
+  whitePixel.colorSpace = THREE.SRGBColorSpace;
+  whitePixel.needsUpdate = true;
+  const mat = new THREE.MeshStandardMaterial({ color: baseColor, roughness, metalness, map: whitePixel });
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.dirtMap = { value: dirtTexture };
     shader.fragmentShader = shader.fragmentShader.replace(
