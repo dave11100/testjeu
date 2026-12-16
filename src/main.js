@@ -392,12 +392,12 @@ function movePlayer(delta) {
   camera.getWorldDirection(forward);
   forward.y = 0;
   forward.normalize();
-  const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize().negate();
+  const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
   const direction = new THREE.Vector3();
-  if (keys.has('KeyW')) direction.add(forward);
+  if (keys.has('KeyZ') || keys.has('KeyW')) direction.add(forward);
   if (keys.has('KeyS')) direction.sub(forward);
   if (keys.has('KeyD')) direction.add(right);
-  if (keys.has('KeyA')) direction.sub(right);
+  if (keys.has('KeyQ') || keys.has('KeyA')) direction.sub(right);
   if (direction.lengthSq()) {
     direction.normalize();
     camera.position.addScaledVector(direction, delta * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 7 : 4.2));

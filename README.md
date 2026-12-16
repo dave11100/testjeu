@@ -30,7 +30,7 @@ Le site généré se trouve dans `dist/`. La base Vite est réglée sur `/testje
 
 ## Contrôles
 
-- **W A S D** : avancer, aller à gauche, reculer, aller à droite
+- **Z** : avancer · **Q** : aller à gauche · **S** : reculer · **D** : aller à droite (WASD fonctionne aussi)
 - **Souris** : regarder autour de soi (clique d’abord sur « Entrer sur le chantier »)
 - **Maj** : courir
 - **Clic gauche maintenu** : pulvériser et nettoyer la surface visée
