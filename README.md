@@ -1,7 +1,7 @@
 # testjeu
 
-Un petit jeu de clic jouable directement dans le navigateur, sans installation.
+Un petit jeu de nettoyage satisfaisant, jouable directement dans le navigateur, sans installation.
 
 ## Jouer
 
-Ouvre [`index.html`](index.html) dans un navigateur, puis clique sur **Commencer**. Attrape la cible autant de fois que possible avant la fin des 30 secondes.
+Ouvre [`index.html`](index.html), choisis un objet, puis fais glisser la souris ou ton doigt sur les taches pour le nettoyer. Quand il est propre, passe à l’objet suivant.
