@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Attrape le bouton !</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101827;
+      color: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: radial-gradient(ellipse at top, #263b5c, #101827 65%);
+    }
+    main { width: min(100%, 680px); text-align: center; }
+    h1 { margin: 0 0 .4rem; font-size: clamp(2rem, 7vw, 3.5rem); }
+    .intro { margin: 0 0 1.5rem; color: #cbd5e1; }
+    .stats { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; }
+    .stat {
+      min-width: 120px;
+      padding: .8rem 1rem;
+      border: 1px solid #ffffff20;
+      border-radius: 14px;
+      background: #ffffff0d;
+    }
+    .stat span { display: block; color: #cbd5e1; font-size: .85rem; }
+    .stat strong { font-size: 1.5rem; }
+    #board {
+      position: relative;
+      height: min(52vh, 360px);
+      min-height: 240px;
+      overflow: hidden;
+      border: 1px solid #ffffff25;
+      border-radius: 20px;
+      background: #0b1220b8;
+      box-shadow: 0 18px 50px #0005;
+    }
+    #target {
+      position: absolute;
+      display: none;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fb7185;
+      box-shadow: 0 8px 22px #fb718566;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .12s, background .12s;
+    }
+    #target:hover { transform: scale(1.08); background: #f43f5e; }
+    #target:focus-visible, #start:focus-visible { outline: 3px solid #fde68a; outline-offset: 4px; }
+    #message { min-height: 1.5em; margin: 1rem 0; color: #e2e8f0; }
+    #start {
+      border: 0;
+      border-radius: 999px;
+      padding: .85rem 1.5rem;
+      background: #38bdf8;
+      color: #082f49;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    #start:hover { background: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Attrape le bouton !</h1>
+    <p class="intro">Clique sur la cible autant de fois que possible en 30 secondes.</p>
+    <section class="stats" aria-label="Statistiques de la partie">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Temps</span><strong><span id="time" aria-live="polite">30</span> s</strong></div>
+    </section>
+    <div id="board" aria-label="Zone de jeu">
+      <button id="target" type="button" aria-label="Attraper la cible"></button>
+    </div>
+    <p id="message" role="status">Prêt ? Lance une partie !</p>
+    <button id="start" type="button">Commencer</button>
+  </main>
+  <script>
+    const board = document.querySelector('#board');
+    const target = document.querySelector('#target');
+    const scoreDisplay = document.querySelector('#score');
+    const timeDisplay = document.querySelector('#time');
+    const message = document.querySelector('#message');
+    const startButton = document.querySelector('#start');
+    let score = 0;
+    let seconds = 30;
+    let timer = null;
+    let playing = false;
+
+    function moveTarget() {
+      const maxX = Math.max(0, board.clientWidth - target.offsetWidth);
+      const maxY = Math.max(0, board.clientHeight - target.offsetHeight);
+      target.style.left = `${Math.random() * maxX}px`;
+      target.style.top = `${Math.random() * maxY}px`;
+    }
+
+    function endGame() {
+      playing = false;
+      clearInterval(timer);
+      target.style.display = 'none';
+      startButton.textContent = 'Rejouer';
+      message.textContent = `Temps écoulé ! Ton score : ${score}.`;
+    }
+
+    startButton.addEventListener('click', () => {
+      clearInterval(timer);
+      score = 0;
+      seconds = 30;
+      playing = true;
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = seconds;
+      message.textContent = 'C’est parti !';
+      startButton.textContent = 'Recommencer';
+      target.style.display = 'block';
+      moveTarget();
+      target.focus();
+      timer = setInterval(() => {
+        seconds -= 1;
+        timeDisplay.textContent = seconds;
+        if (seconds <= 0) endGame();
+      }, 1000);
+    });
+
+    target.addEventListener('click', () => {
+      if (!playing) return;
+      score += 1;
+      scoreDisplay.textContent = score;
+      moveTarget();
+    });
+
+    window.addEventListener('resize', () => {
+      if (playing) moveTarget();
+    });
+  </script>
+</body>
+</html>
