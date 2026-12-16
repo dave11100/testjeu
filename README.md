@@ -4,7 +4,7 @@ Un jeu de nettoyage à la première personne, en 3D dans le navigateur. Vise les
 
 ## Jouer en ligne
 
-Après le déploiement GitHub Pages, le jeu sera disponible à l’adresse **https://dave11100.github.io/testjeu/**. Le premier déploiement démarre automatiquement après l’ajout du workflow. Si Pages n’est pas encore activé, va dans **Settings → Pages**, puis choisis **GitHub Actions** comme source.
+Après le déploiement GitHub Pages, le jeu sera disponible à l’adresse **https://dave11100.github.io/testjeu/**. Dans **Settings → Pages**, choisis **GitHub Actions** comme source de build et déploiement. Chaque push sur `main` déclenchera ensuite le déploiement.
 
 ## Installation et lancement
 
